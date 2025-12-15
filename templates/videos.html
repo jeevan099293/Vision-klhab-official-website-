@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Recorded Classes - Vision Klhab{% endblock %}
+
+{% block content %}
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Recorded Classes</h1>
+                <button class="btn btn-primary" id="uploadVideoBtn">+ Upload Video</button>
+            </div>
+
+            <div class="filters">
+                <select id="subjectFilter" class="filter-select">
+                    <option value="all">All Subjects</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="computer-science">Computer Science</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="searchVideos" class="search-input" placeholder="Search videos...">
+            </div>
+
+            <div id="videosGrid" class="content-grid">
+                <!-- Videos will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Upload Video</h2>
+            <form id="uploadVideoForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="videoTitle">Title</label>
+                    <input type="text" id="videoTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoDescription">Description</label>
+                    <textarea id="videoDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="videoSubject">Subject</label>
+                    <select id="videoSubject" required>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="videoFile">Video File</label>
+                    <input type="file" id="videoFile" accept=".mp4,.avi,.mov,.mkv" required>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Uploading...</p>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoPlayerModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2 id="videoPlayerTitle"></h2>
+            <video id="videoPlayer" controls width="100%">
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoPlayerDescription"></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/videos.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

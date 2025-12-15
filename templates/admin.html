@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Vision Klhab{% endblock %}
+
+{% block content %}
+    <section class="content-section">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <h3 id="totalNotes">0</h3>
+                    <p>Total Notes</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎥</div>
+                    <h3 id="totalVideos">0</h3>
+                    <p>Total Videos</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <h3 id="totalComments">0</h3>
+                    <p>Total Comments</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>Announcements</h2>
+                    <button class="btn btn-primary" id="createAnnouncementBtn">+ New Announcement</button>
+                </div>
+                <div id="announcementsList" class="announcements-list">
+                    <!-- Announcements will be loaded here -->
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>Recent Users</h2>
+                <div id="recentUsers" class="data-table">
+                    <!-- Recent users will be loaded here -->
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>Recent Uploads</h2>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="recentNotes">Notes</button>
+                    <button class="tab-btn" data-tab="recentVideos">Videos</button>
+                </div>
+                <div class="tab-content active" id="recentNotes">
+                    <!-- Recent notes will be loaded here -->
+                </div>
+                <div class="tab-content" id="recentVideos">
+                    <!-- Recent videos will be loaded here -->
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>Student Doubts</h2>
+                    <div class="filters">
+                        <select id="doubtStatusFilter" class="filter-select">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="doubtsList" class="data-table">
+                    <!-- Doubts will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Announcement Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Announcement</h2>
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label for="annTitle">Title</label>
+                    <input type="text" id="annTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="annMessage">Message</label>
+                    <textarea id="annMessage" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="annType">Type</label>
+                    <select id="annType">
+                        <option value="info">Info</option>
+                        <option value="warning">Warning</option>
+                        <option value="success">Success</option>
+                        <option value="danger">Danger</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Announcement</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

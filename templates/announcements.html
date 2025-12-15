@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements & Updates - Vision Klhab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Vision Klhab Official Y25</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/notes">Notes & Resources</a></li>
+                <li><a href="/videos">Recorded Classes</a></li>
+                <li><a href="/chat">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Announcements & Updates</h1>
+            </div>
+            <p class="section-subtitle">All important updates from faculty and admins: exams, tests, projects and more.</p>
+            <div id="announcementsPageList" class="announcements-list-page">
+                <p class="empty-state">No announcements yet. Please check back soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const container = document.getElementById('announcementsPageList');
+        try {
+            const res = await fetch('/api/announcements');
+            const data = await res.json();
+            if (!data.length) {
+                return;
+            }
+            container.innerHTML = '';
+            data.forEach(a => {
+                const card = document.createElement('div');
+                card.className = `announcement-card ${a.type || 'info'}`;
+                const date = a.created_at ? new Date(a.created_at) : null;
+                card.innerHTML = `
+                    <h3>${a.title}</h3>
+                    <p>${a.message}</p>
+                    <div class="announcement-meta">
+                        <span>${a.created_by || 'Admin'}</span>
+                        ${date ? `<span>${date.toLocaleString()}</span>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        } catch (err) {
+            console.error('Error loading announcements page:', err);
+        }
+    });
+    </script>
+</body>
+</html>

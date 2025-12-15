@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments - Vision Klhab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="announcementBanner"></div>
+
+    {% include 'navbars.html' %}
+
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="section-title">Assignments</h1>
+                <p class="section-subtitle">Track important assignments and tasks shared by your faculty or admins.</p>
+            </div>
+            <p>Assignments module will be integrated with your notes and classes soon. For now, use the chat and announcements to stay updated on current tasks.</p>
+        </div>
+    </section>
+
+    {% include 'chatbots.html' %}
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+</body>
+</html>

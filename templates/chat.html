@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Live Chat - Vision Klhab{% endblock %}
+
+{% block content %}
+    <section class="chat-section">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <h3>Chat Rooms</h3>
+                    <div class="room-list">
+                        <div class="room-item active" data-room="general">
+                            <span class="room-icon">💬</span>
+                            <span>General</span>
+                        </div>
+                        <div class="room-item" data-room="study">
+                            <span class="room-icon">📚</span>
+                            <span>Study Group</span>
+                        </div>
+                        <div class="room-item" data-room="help">
+                            <span class="room-icon">❓</span>
+                            <span>Help & Support</span>
+                        </div>
+                        <div class="room-item" data-room="announcements">
+                            <span class="room-icon">📢</span>
+                            <span>Announcements</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <h2 id="currentRoomName">General Chat</h2>
+                        <div class="online-count">
+                            <span class="status-dot"></span>
+                            <span id="onlineCount">Connected</span>
+                        </div>
+                    </div>
+
+                    <div id="chatMessages" class="chat-messages">
+                        <!-- Messages will be dynamically loaded here -->
+                    </div>
+
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type your message..." 
+                            autocomplete="off"
+                        >
+                        <button id="sendBtn" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal" style="display: block;">
+        <div class="modal-content modal-small">
+            <h2>Welcome to Vision Klhab Chat</h2>
+            <form id="usernameForm">
+                <div class="form-group">
+                    <label for="username">Enter your name</label>
+                    <input type="text" id="username" required placeholder="Your name">
+                </div>
+                <button type="submit" class="btn btn-primary">Join Chat</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Vision Klhab{% endblock %}
+
+{% block content %}
+    <div id="announcementBanner"></div>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="section-title">Contact</h1>
+                <p class="section-subtitle">Reach out to the Vision Klhab Official Y25 team.</p>
+            </div>
+            <p>You can contact the admins through the Chat page (Help room) or by messaging the core team on your usual platforms.</p>
+            <p>For academic doubts, use the Vision chatbot. For skills, projects and careers, use the SkillHub chatbot below.</p>
+        </div>
+    </section>
+
+    {% include 'chatbots.html' %}
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

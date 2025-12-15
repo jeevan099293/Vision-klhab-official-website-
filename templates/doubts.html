@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask a Doubt - Vision Klhab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Vision Klhab Official Y25</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/notes">Notes & Resources</a></li>
+                <li><a href="/videos">Recorded Classes</a></li>
+                <li><a href="/doubts" class="active">Ask a Doubt</a></li>
+                <li><a href="/chat">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Ask a Doubt</h1>
+            </div>
+
+            <div class="admin-section" style="margin-bottom: 2rem;">
+                <h2>Submit Your Question</h2>
+                <form id="doubtForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="recipient">Send To</label>
+                        <select id="recipient" required>
+                            <option value="admin">Admin</option>
+                            <option value="founder">Founder</option>
+                            <option value="both">Admin &amp; Founder</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Subject / Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Maths">Maths</option>
+                            <option value="Java">Java</option>
+                            <option value="DSA">DSA</option>
+                            <option value="Projects">Projects</option>
+                            <option value="Exams">Exams</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Short Title (optional)</label>
+                        <input type="text" id="subject" placeholder="Eg. Doubt in Java loops">
+                    </div>
+                    <div class="form-group">
+                        <label for="doubtMessage">Your Doubt</label>
+                        <textarea id="doubtMessage" rows="4" required placeholder="Type your question in detail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachment">Attachment (optional)</label>
+                        <input type="file" id="attachment" accept="image/*,.pdf,.doc,.docx">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Doubt</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>My Doubts &amp; Replies</h2>
+                </div>
+                <div id="myDoubtsList" class="data-table">
+                    <!-- Doubts will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/doubts.js') }}"></script>
+</body>
+</html>

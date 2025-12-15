@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Vision Klhab{% endblock %}
+
+{% block content %}
+    <div id="announcementBanner"></div>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="section-title">About Vision Klhab Official Y25</h1>
+                <p class="section-subtitle">Learn more about our student-led initiative and mission.</p>
+            </div>
+            <p>Vision Klhab Official Y25 is a community-driven platform created by students, for students. Our goal is to centralize notes, recorded classes, live discussions, and skill-building opportunities for everyone in the batch.</p>
+            <p>With dedicated roles like Founder, Co‑Founder, Commander, Community Lead, and NSS President, we work together to keep students informed, exam-ready, and connected.</p>
+        </div>
+    </section>
+
+    {% include 'chatbots.html' %}
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

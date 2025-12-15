@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Vision Klhab Official Y25{% endblock %}
+
+{% block content %}
+    <div id="announcementBanner"></div>
+
+    <header class="hero">
+        <div class="hero-video-bg">
+            <iframe 
+                src="https://www.youtube.com/embed/tahoA9yIhkU?autoplay=1&mute=1&loop=1&playlist=tahoA9yIhkU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+                frameborder="0" 
+                allow="autoplay; encrypted-media" 
+                allowfullscreen>
+            </iframe>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-team-strip">
+                <div class="hero-avatar">
+                    <img src="{{ url_for('static', filename='images/founder.jpg') }}" alt="Founder">
+                    <span>Founder - Jeevan Prem Nandha Reddy</span>
+                </div>
+                <div class="hero-avatar">
+                    <img src="{{ url_for('static', filename='images/rohith.jpg') }}" alt="Co-Founder">
+                    <span>Co-Founder - Rohith</span>
+                </div>
+                <div class="hero-avatar">
+                    <img src="{{ url_for('static', filename='images/commander.jpg') }}" alt="Commander">
+                    <span>Commander - Asrith</span>
+                </div>
+                <div class="hero-avatar">
+                    <img src="{{ url_for('static', filename='images/vishali.jpg') }}" alt="Community Lead">
+                    <span>Community Lead - Vishali</span>
+                </div>
+                <div class="hero-avatar">
+                    <img src="{{ url_for('static', filename='images/mohan.jpg') }}" alt="NSS President">
+                    <span>NSS President - Mohan</span>
+                </div>
+            </div>
+            <h1 class="hero-title">Welcome to Vision Klhab</h1>
+            <p class="hero-subtitle">Your gateway to quality education and collaborative learning</p>
+            <div class="hero-buttons">
+                <a href="/notes" class="btn btn-primary">Browse Notes</a>
+                <a href="/videos" class="btn btn-secondary">Watch Classes</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Notes & Resources</h3>
+                    <p>Access comprehensive study materials, PDFs, and resources for all subjects.</p>
+                    <a href="/resources" class="btn-link">Open Resources 	c</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎥</div>
+                    <h3>Recorded Classes</h3>
+                    <p>Watch high-quality recorded lectures anytime, anywhere at your own pace.</p>
+                    <a href="/questions" class="btn-link">View Question Bank 	c</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p>Connect with peers, ask questions, and collaborate in real-time.</p>
+                    <a href="/announcements" class="btn-link">View Announcements 	c</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="{{ url_for('static', filename='images/founder.jpg') }}" alt="Founder">
+                    </div>
+                    <h3 class="team-name">Founder - Jeevan Prem Nandha Reddy</h3>
+                    <p class="team-role">Leads Vision Klhab Official Y25 and sets the vision for the group.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="{{ url_for('static', filename='images/rohith.jpg') }}" alt="Co-Founder">
+                    </div>
+                    <h3 class="team-name">Co-Founder - Rohith</h3>
+                    <p class="team-role">Supports the founder in building and growing Vision Klhab Official Y25.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="{{ url_for('static', filename='images/commander.jpg') }}" alt="Commander">
+                    </div>
+                    <h3 class="team-name">Commander - Asrith</h3>
+                    <p class="team-role">Leads the team with discipline, dedication, and responsibility.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="{{ url_for('static', filename='images/vishali.jpg') }}" alt="Community Lead">
+                    </div>
+                    <h3 class="team-name">Community Lead - Vishali</h3>
+                    <p class="team-role">Engages members, manages community activities, and keeps everyone connected.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="{{ url_for('static', filename='images/mohan.jpg') }}" alt="NSS President">
+                    </div>
+                    <h3 class="team-name">NSS President - Mohan</h3>
+                    <p class="team-role">Represents NSS and drives social initiatives with the group.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Vision Klhab Official Y25</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <img src="{{ url_for('static', filename='images/group-logo.png') }}" alt="Vision Klhab Official Y25 Logo" class="about-logo">
+                        <p>📚 Vision Klhab Official Y25</p>
+                        <small>Your educational platform</small>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Empowering Learning Together</h3>
+                    <p>Vision Klhab Official Y25 is dedicated to providing quality educational resources and fostering a collaborative learning environment for all students.</p>
+                    <p>Our platform brings together comprehensive study materials, recorded classes, and real-time communication to support your academic journey.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <span class="about-icon">✨</span>
+                            <span>Expert-curated content</span>
+                        </div>
+                        <div class="about-feature-item">
+                            <span class="about-icon">🎯</span>
+                            <span>Interactive learning</span>
+                        </div>
+                        <div class="about-feature-item">
+                            <span class="about-icon">🤝</span>
+                            <span>Community support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 class="stat-number" id="notesCount">0</h3>
+                    <p class="stat-label">Notes & Resources</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" id="videosCount">0</h3>
+                    <p class="stat-label">Recorded Classes</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" id="membersCount">1300+</h3>
+                    <p class="stat-label">Active Members</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'chatbots.html' %}
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vision Klhab Official Y25. All rights reserved.</p>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

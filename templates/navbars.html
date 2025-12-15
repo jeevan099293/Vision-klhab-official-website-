@@ -1,0 +1,47 @@
+<div class="top-navbar">
+    <div class="container top-navbar-inner">
+        <div class="top-navbar-left">
+            <div class="top-logo-mark">VISION</div>
+        </div>
+        <div class="top-navbar-right">
+            <button id="visionChatToggle" class="top-pill active">VISION</button>
+            <button id="skillhubChatToggle" class="top-pill">SkillHub</button>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar secondary-navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <h1>Vision Klhab Official Y25</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/notes">Notes</a></li>
+            <li><a href="/doubts">Ask a Doubt</a></li>
+            <li><a href="/assignments">Assignments</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/chat">Chat</a></li>
+            <li>
+                <button id="notificationBell" class="btn-icon" title="Notifications">
+                    🔔
+                    <span id="notificationBadge" style="display:none;" class="notification-badge"></span>
+                </button>
+            </li>
+            <li><button id="darkModeToggle" class="btn-icon">🌙</button></li>
+            <li id="authButtons">
+                <a href="/login" class="btn btn-secondary">Login</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div id="notificationPanel" class="notification-panel" style="display:none;">
+    <div class="notification-panel-header">
+        <span>Notifications</span>
+    </div>
+    <div id="notificationList" class="notification-list">
+        <p class="notification-empty">No notifications yet</p>
+    </div>
+</div>

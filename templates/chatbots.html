@@ -1,0 +1,29 @@
+<div class="chatbot-launchers">
+    <div class="chatbot-launcher-note">AI Assistants:</div>
+    <button class="chatbot-launch-btn vision" id="openVisionChat">Vision Bot</button>
+    <button class="chatbot-launch-btn skillhub" id="openSkillhubChat">SkillHub Bot</button>
+</div>
+
+<div id="visionChatbot" class="chatbot-panel hidden">
+    <div class="chatbot-header vision">
+        <span>Vision Assistant</span>
+        <button class="chatbot-close" data-target="visionChatbot">×</button>
+    </div>
+    <div id="visionMessages" class="chatbot-messages"></div>
+    <form id="visionChatForm" class="chatbot-form">
+        <input type="text" id="visionInput" placeholder="Ask Vision about notes, exams, or resources..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<div id="skillhubChatbot" class="chatbot-panel hidden">
+    <div class="chatbot-header skillhub">
+        <span>SkillHub Assistant</span>
+        <button class="chatbot-close" data-target="skillhubChatbot">×</button>
+    </div>
+    <div id="skillhubMessages" class="chatbot-messages"></div>
+    <form id="skillhubChatForm" class="chatbot-form">
+        <input type="text" id="skillhubInput" placeholder="Ask SkillHub about skills, projects, or careers..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
